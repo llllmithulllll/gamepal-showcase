@@ -1,25 +1,5 @@
-// Set this to a hosted release URL to override the local APK.
-const apkUrl = ''
 const $ = selector => document.querySelector(selector)
-function enableDownload(url){
-  document.querySelectorAll('.get').forEach(link=>{
-    link.href=url
-    link.download='GamePal.apk'
-  })
-  $('#availability').textContent='Download the APK on your Android phone and open it to start installation.'
-}
-if(apkUrl) enableDownload(apkUrl)
-else if(location.protocol.startsWith('http')){
-  fetch('GamePal.apk',{method:'HEAD',cache:'no-store'}).then(response=>{
-    if(response.ok && !response.headers.get('content-type')?.includes('text/html')) enableDownload('GamePal.apk')
-  }).catch(()=>{})
-}
-document.addEventListener('click',event=>{
-  if(event.target.closest('[href="#apk"]')){
-    event.preventDefault()
-    $('dialog').showModal()
-  }
-})
+const apkUrl = $('.get.small').href
 
 const paths={
   Home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
@@ -66,7 +46,7 @@ chapters.forEach(([id,label,title,text,tab,screen],i)=>{
   anchor.style.top=i*100+'svh'
   tour.append(anchor)
   const heading=i?'h2':'h1'
-  const action=i===0?'<a class="get" href="#apk"><svg><use href="#android"/></svg>Download for Android</a><a class="explore" href="#features">Explore features '+icon('arrow')+'</a>':i===chapters.length-1?'<div id="themesList">'+themes+'</div>':'<a class="explore" href="#'+chapters[i+1][0]+'">Next up · '+chapters[i+1][1]+icon('arrow')+'</a>'
+  const action=i===0?'<a class="get" href="'+apkUrl+'" ><svg><use href="#android"/></svg>Download for Android</a><a class="explore web-app" href="https://free-game-hub.thakurmithlesh988.workers.dev/" target="_blank" rel="noopener">Open web app '+icon('arrow')+'</a>':i===chapters.length-1?'<div id="themesList">'+themes+'</div>':'<a class="explore" href="#'+chapters[i+1][0]+'">Next up · '+chapters[i+1][1]+icon('arrow')+'</a>'
   $('#copy').insertAdjacentHTML('beforeend','<article><div class="label"><i></i>'+label+'</div><'+heading+'>'+title+'</'+heading+'><p>'+text+'</p><div class="actions">'+action+'</div></article>')
   $('#screens').insertAdjacentHTML('beforeend','<div class="screen">'+screen+'</div>')
   $('#rail').insertAdjacentHTML('beforeend','<a href="#'+id+'" aria-label="'+label+'" title="'+label+'"></a>')

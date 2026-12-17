@@ -15,8 +15,8 @@ nav{gap:clamp(22px,3.1vw,50px);font-size:15px;color:#b4b6c3;font-weight:600}
 nav a{position:relative}
 nav a.active,nav a:hover,.explore:hover,footer a:hover{color:var(--gold)}
 nav a.active:after{content:'';position:absolute;bottom:-11px;left:30%;width:40%;height:2px;background:currentColor}
-.get,dialog button{background:var(--gold);color:#101116;padding:0 24px;height:58px;gap:10px;font:800 16px Manrope;letter-spacing:-.35px;border-radius:13px;width:fit-content;transition:.2s}
-.get:hover,dialog button:hover{background:#ffe07a;transform:translateY(-2px)}
+.get{background:var(--gold);color:#101116;padding:0 24px;height:58px;gap:10px;font:800 16px Manrope;letter-spacing:-.35px;border-radius:13px;width:fit-content;transition:.2s}
+.get:hover{background:#ffe07a;transform:translateY(-2px)}
 .get svg{width:25px;height:25px}
 .small{font-size:14px;height:44px;padding:0 19px;gap:8px;border-radius:10px}
 .small svg{width:18px}
@@ -35,6 +35,9 @@ h1,h2{font:800 min(6.95vw,11.4svh,106px)/1.05 Manrope;letter-spacing:-.057em;wor
 h2{font-size:min(5.8vw,10svh,88px)}
 em{font-style:normal;color:var(--gold)}
 p{font-size:clamp(17px,1.4vw,21px);line-height:1.6;color:#b8bbc8;max-width:24em;margin:0}
+.web-app{border:1px solid #ffffff52;border-radius:12px;padding:0 1em;align-self:stretch;justify-content:center;white-space:nowrap;background:#11152299}
+.web-app:hover{border-color:currentColor}
+.web-app svg{transform:rotate(-45deg)}
 .actions{margin-top:36px;gap:30px}
 .explore{font:800 15px Manrope;gap:9px}
 #next{position:absolute;bottom:5.4%;left:0;color:#aaaebe;font-size:11px}
@@ -89,11 +92,8 @@ details,footer{border-top:1px solid #ffffff21}
 summary{cursor:pointer;list-style:none;font:800 18px Manrope;padding:24px 0}
 summary:after{content:'+';float:right;color:var(--gold)}
 details[open] summary:after{content:'−'}
-details p,dialog p{font-size:17px;margin-bottom:22px}
+details p{font-size:17px;margin-bottom:22px}
 details a{margin-bottom:20px}
-dialog{background:#191c25;border:1px solid #ffffff20;border-radius:18px;padding:30px;width:min(90%,420px)}
-dialog::backdrop{background:#000b}
-dialog h2{font-size:32px;margin-top:0}
 @media(max-width:1050px){
 .actions{gap:16px}.get{padding:0 16px;font-size:14px;height:48px}.explore{font-size:13px}
 article p{max-width:92%}
@@ -113,7 +113,9 @@ article p{margin:auto;max-width:28em;font-size:clamp(13px,1.8svh,18px);line-heig
 .actions{margin-top:1.7svh;justify-content:center}
 .actions .get{height:5svh;font-size:clamp(12px,1.6svh,16px)}
 .actions .explore{font-size:12px;gap:3px}
-article:first-child .explore{display:none}
+article:first-child .actions{gap:10px}
+.actions .web-app{padding:0 8px}
+@media(max-width:385px){.actions .get{padding:0 10px;font-size:12px;gap:5px}.actions .get svg,.web-app svg{display:none}}
 .device{width:24svh}
 #rail{right:0;bottom:14svh;height:25svh}
 #rail a{height:auto}
@@ -127,11 +129,14 @@ summary{font-size:16px}
 }
 @media(orientation:landscape) and (max-height:650px), (orientation:landscape) and (max-width:880px){
 :root{--bar:12svh}
-nav,#next,article:first-child .explore{display:none}
+nav,#next{display:none}
 .brand{font-size:20px}.brand img{width:36px}
 h1,h2{font-size:10svh;margin:3svh 0}
 article p{font-size:min(3.4svh,16px)}
 .actions{margin-top:3svh}
+article:first-child .actions{gap:8px}
+.actions .web-app{font-size:12px;padding:0 8px}
+.actions .get svg,.web-app svg{display:none}
 .get,#themesList button{height:10svh;padding:0 10px;font-size:12px}
 #themesList{gap:4px}
 }

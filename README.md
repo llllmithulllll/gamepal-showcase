@@ -6,7 +6,7 @@ The previews use sample data. Prices, giveaways, and FPS estimates are illustrat
 
 ## Preview locally
 
-Open [index.html](index.html) in a browser to explore the tour. To test automatic APK detection, serve the repository over HTTP. With Python 3 installed, run this from the repository root.
+Open [index.html](index.html) in a browser to explore the tour. You can also serve the repository over HTTP. With Python 3 installed, run this from the repository root.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -14,25 +14,22 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open [localhost:8000](http://localhost:8000). No build step or package installation is needed.
 
-## Enable Android downloads
+## Android downloads and web app
 
-Until a release is available, the download buttons show an **APK coming soon** message. Choose one of these options when publishing a build.
+The download buttons point to the [latest Android APK](https://github.com/llllmithulllll/Free-Game_hub/releases/latest/download/app-release.apk). Attach a file named `app-release.apk` to each public release of `llllmithulllll/Free-Game_hub` and mark it as the latest release. GitHub updates the destination automatically. If the asset name changes, update both download links in [index.html](index.html). The tour reads the header link for its download button.
 
-- **Host the APK with the site.** Place `GamePal.apk` next to `index.html` and leave `apkUrl` empty. The filename is case-sensitive on many hosts. The site checks for the file with an HTTP `HEAD` request on page load.
-- **Link to a hosted APK.** Set `apkUrl` at the top of [tour.js](tour.js) to the direct download URL. This overrides local detection. Use a URL visitors can access without signing in.
-
-After deployment, refresh the page and test the download in a signed-out browser. For an external link, the file host controls whether the browser downloads the file or opens it.
+**Open web app** launches [GamePal in the browser](https://free-game-hub.thakurmithlesh988.workers.dev/) in a new tab.
 
 ## Deploy
 
-Publish `index.html`, `style.css`, `tour.js`, `sky.js`, and the entire `assets/` directory to the same static site root. Include `GamePal.apk` if hosting the build alongside the site. Keep the directory structure intact so relative links work.
+Publish `index.html`, `style.css`, `tour.js`, `sky.js`, and the entire `assets/` directory to the same static site root. Keep the directory structure intact so relative links work.
 
 ## Customize the tour
 
 | File | What to edit |
 | --- | --- |
-| [index.html](index.html) | Navigation, FAQ, and download notice |
-| [tour.js](tour.js) | Tour chapters, phone previews, sample data, palettes, and APK URL |
+| [index.html](index.html) | Navigation, FAQ, and APK links |
+| [tour.js](tour.js) | Tour chapters, phone previews, sample data, palettes, and web app URL |
 | [style.css](style.css) | Layout, phone frame, responsive styles, and screen transitions |
 | [sky.js](sky.js) | Pixel landscape, parallax, stars, and animation controls |
 | [assets/](assets/) | GamePal logo, game artwork, and Manrope font |
