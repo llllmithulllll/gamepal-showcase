@@ -22,6 +22,8 @@ The download buttons point to the [latest Android APK](https://github.com/llllmi
 
 ## Deploy
 
+For the [Cloudflare showcase](https://gamepal-showcase.thakurmithlesh988.workers.dev/), run `npx wrangler deploy` from the repository root. Wrangler runs `node build.cjs` to copy the site into `dist/`. For automatic deployments, connect the Worker to this repository's `main` branch in Cloudflare Workers Builds and use `npx wrangler deploy` as the deploy command.
+
 Publish `index.html`, `style.css`, `tour.js`, `sky.js`, and the entire `assets/` directory to the same static site root. Keep the directory structure intact so relative links work.
 
 ## Customize the tour

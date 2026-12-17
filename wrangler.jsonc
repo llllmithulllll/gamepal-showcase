@@ -1,0 +1,6 @@
+{
+  "name": "gamepal-showcase",
+  "compatibility_date": "2026-12-10",
+  "build": { "command": "node build.cjs" },
+  "assets": { "directory": "./dist" }
+}

@@ -20,6 +20,16 @@ nav a.active:after{content:'';position:absolute;bottom:-11px;left:30%;width:40%;
 .get svg{width:25px;height:25px}
 .small{font-size:14px;height:44px;padding:0 19px;gap:8px;border-radius:10px}
 .small svg{width:18px}
+.header-links{display:flex;gap:12px;white-space:nowrap}
+.header-links .web-app{font-size:14px;border-radius:10px}
+@media(max-width:1020px){.bar nav{display:none}}
+@media(max-width:510px){
+ .header-links{gap:6px}
+ .header-links .web-app,.header-links .small{font-size:12px;padding:0 9px}
+ .header-links .small svg{display:none}
+ .bar{width:94%}
+}
+@media(max-width:390px){.bar .brand span{display:none}}
 #tour{position:relative}
 .anchor{position:absolute;pointer-events:none}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
