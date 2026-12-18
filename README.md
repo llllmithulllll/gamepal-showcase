@@ -18,11 +18,11 @@ Open [localhost:8000](http://localhost:8000). No build step or package installat
 
 The download buttons point to the [latest Android APK](https://github.com/llllmithulllll/Free-Game_hub/releases/latest/download/app-release.apk). Attach a file named `app-release.apk` to each public release of `llllmithulllll/Free-Game_hub` and mark it as the latest release. GitHub updates the destination automatically. If the asset name changes, update both download links in [index.html](index.html). The tour reads the header link for its download button.
 
-**Open web app** launches [GamePal in the browser](https://free-game-hub.thakurmithlesh988.workers.dev/) in a new tab.
+**Open web app** launches [GamePal in the browser](https://gamepal.mithlabs.workers.dev/) in a new tab.
 
 ## Deploy
 
-For the [Cloudflare showcase](https://gamepal-showcase.thakurmithlesh988.workers.dev/), run `npx wrangler deploy` from the repository root. Wrangler runs `node build.cjs` to copy the site into `dist/`. For automatic deployments, connect the Worker to this repository's `main` branch in Cloudflare Workers Builds and use `npx wrangler deploy` as the deploy command.
+For the [Cloudflare showcase](https://gamepal-showcase.mithlabs.workers.dev/), run `npx wrangler deploy` from the repository root. Wrangler runs `node build.cjs` to copy the site into `dist/`. For automatic deployments, connect the Worker to this repository's `main` branch in Cloudflare Workers Builds and use `npx wrangler deploy` as the deploy command.
 
 Publish `index.html`, `style.css`, `tour.js`, `sky.js`, and the entire `assets/` directory to the same static site root. Keep the directory structure intact so relative links work.
 

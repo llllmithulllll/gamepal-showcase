@@ -46,7 +46,7 @@ chapters.forEach(([id,label,title,text,tab,screen],i)=>{
   anchor.style.top=i*100+'svh'
   tour.append(anchor)
   const heading=i?'h2':'h1'
-  const action=i===0?'<a class="get" href="'+apkUrl+'" ><svg><use href="#android"/></svg>Download for Android</a><a class="explore web-app" href="https://free-game-hub.thakurmithlesh988.workers.dev/" target="_blank" rel="noopener">Open web app '+icon('arrow')+'</a>':i===chapters.length-1?'<div id="themesList">'+themes+'</div>':'<a class="explore" href="#'+chapters[i+1][0]+'">Next up · '+chapters[i+1][1]+icon('arrow')+'</a>'
+  const action=i===0?'<a class="get" href="'+apkUrl+'" ><svg><use href="#android"/></svg>Download for Android</a><a class="explore web-app" href="https://gamepal.mithlabs.workers.dev/" target="_blank" rel="noopener">Open web app '+icon('arrow')+'</a>':i===chapters.length-1?'<div id="themesList">'+themes+'</div>':'<a class="explore" href="#'+chapters[i+1][0]+'">Next up · '+chapters[i+1][1]+icon('arrow')+'</a>'
   $('#copy').insertAdjacentHTML('beforeend','<article><div class="label"><i></i>'+label+'</div><'+heading+'>'+title+'</'+heading+'><p>'+text+'</p><div class="actions">'+action+'</div></article>')
   $('#screens').insertAdjacentHTML('beforeend','<div class="screen">'+screen+'</div>')
   $('#rail').insertAdjacentHTML('beforeend','<a href="#'+id+'" aria-label="'+label+'" title="'+label+'"></a>')
